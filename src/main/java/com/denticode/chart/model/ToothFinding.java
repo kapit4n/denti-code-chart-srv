@@ -1,5 +1,6 @@
 package com.denticode.chart.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference; // Import annotation
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDate;
@@ -13,6 +14,7 @@ public class ToothFinding {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tooth_id", nullable = false)
+    @JsonBackReference // FIX: This is the back-reference to the Tooth.
     private Tooth tooth;
 
     @Column(nullable = false)
@@ -24,4 +26,5 @@ public class ToothFinding {
     private String notes;
 
     private LocalDate dateNoted;
+
 }

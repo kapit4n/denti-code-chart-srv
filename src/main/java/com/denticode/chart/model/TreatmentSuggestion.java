@@ -1,5 +1,6 @@
 package com.denticode.chart.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference; // Import annotation
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDate;
@@ -13,9 +14,10 @@ public class TreatmentSuggestion {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "dental_chart_id", nullable = false)
+    @JsonBackReference // FIX: This is the back-reference to the DentalChart.
     private DentalChart dentalChart;
 
-    private Integer toothNumber; // Can be null if suggestion is general
+    private Integer toothNumber;
 
     @Column(nullable = false)
     private String description; // e.g., "Composite Filling", "Root Canal Therapy", "Crown"
